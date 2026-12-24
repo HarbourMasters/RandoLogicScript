@@ -200,7 +200,7 @@ TEST(SohExpressions, IntsDecayToBoolExplicitly) {
 		"define test():\n"
 		"    any_age(hearts())\n",
 		"test")),
-		"any_age([]{return hearts() != 0;})");
+		"any_age([=]{return hearts() != 0;})");
 
 	EXPECT_EQ(GenerateExpression(sourceToExpression(
 		"define test(distance: Distance):\n"
@@ -505,7 +505,7 @@ TEST(SohExpressions, CallHostFunctions) {
 		"define test():\n"
 		"    any_age(has(RG_HOOKSHOT) or can_use(RG_BOOMERANG))\n",
 		"test")),
-		"any_age([]{return has(RandomizerGet::RG_HOOKSHOT) || can_use(RandomizerGet::RG_BOOMERANG);})");
+		"any_age([=]{return has(RandomizerGet::RG_HOOKSHOT) || can_use(RandomizerGet::RG_BOOMERANG);})");
 }
 
 TEST(SohExpressions, DeclaredDomainValuesUseHostNamespaces) {
@@ -625,7 +625,7 @@ TEST(SohExpressions, CallDefinedFunctions) {
 		"define test():\n"
 		"    gate(has(RG_BOOMERANG))\n",
 		"test")),
-		"gate([]{return has(RandomizerGet::RG_BOOMERANG);})");
+		"gate([=]{return has(RandomizerGet::RG_BOOMERANG);})");
 
 	EXPECT_EQ(GenerateExpression(sourceToExpression(
 		"define gate(cond: Condition):\n"
@@ -672,7 +672,7 @@ TEST(SohExpressions, CallConditionParametersAndDefaults) {
 		"define test():\n"
 		"    both(has(RG_HOOKSHOT) or can_use(RG_BOOMERANG), has(RG_FAIRY_BOW))\n",
 		"test")),
-		"both([]{return has(RandomizerGet::RG_HOOKSHOT) || can_use(RandomizerGet::RG_BOOMERANG);}, []{return has(RandomizerGet::RG_FAIRY_BOW);})");
+		"both([=]{return has(RandomizerGet::RG_HOOKSHOT) || can_use(RandomizerGet::RG_BOOMERANG);}, [=]{return has(RandomizerGet::RG_FAIRY_BOW);})");
 
 	EXPECT_EQ(GenerateExpression(sourceToExpression(
 		"define always_true():\n"
@@ -696,7 +696,7 @@ TEST(SohExpressions, CallConditionParametersAndDefaults) {
 		"define test():\n"
 		"    gate(can_use(RG_BOOMERANG))\n",
 		"test")),
-		"gate([]{return can_use(RandomizerGet::RG_BOOMERANG);})");
+		"gate([=]{return can_use(RandomizerGet::RG_BOOMERANG);})");
 }
 
 // == here keyword =============================================================

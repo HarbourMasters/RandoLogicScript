@@ -391,7 +391,7 @@ std::string SohTranspiler::GenerateCallArgument(
     }
 
     if (emitConditionThunk) {
-        return "[]{return " + GenerateBoolExpression(argExpr) + ";}";
+        return "[=]{return " + GenerateBoolExpression(argExpr) + ";}";
     }
 
     const auto argCode = GenerateExpression(argExpr);

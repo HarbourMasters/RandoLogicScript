@@ -103,8 +103,8 @@ areaTable[RR_DEKU_TREE_MQ_BASEMENT] = Region("Deku Tree MQ Basement", SCENE_DEKU
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_MQ_1F, has(RandomizerGet::RG_CLIMB) || can_use(RandomizerGet::RG_LONGSHOT)),
-    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_SOUTHEAST_ROOM, any_age([]{return can_hit_eye_targets();})),
-    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_FRONT, any_age([]{return can_hit_eye_targets();}) && flag(LogicVal::LOGIC_DEKU_TREE_MQ_CLEARED_SE_ROOM) && any_age([]{return can_use(RandomizerGet::RG_STICKS);})),
+    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_SOUTHEAST_ROOM, any_age([=]{return can_hit_eye_targets();})),
+    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_FRONT, any_age([=]{return can_hit_eye_targets();}) && flag(LogicVal::LOGIC_DEKU_TREE_MQ_CLEARED_SE_ROOM) && any_age([=]{return can_use(RandomizerGet::RG_STICKS);})),
     ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_LEDGE, is_adult() || trick(RandomizerTrick::RT_DEKU_B1_SKIP) || can_ground_jump(false) || flag(LogicVal::LOGIC_DEKU_TREE_PUSHED_BASEMENT_BLOCK) || can_use(RandomizerGet::RG_HOVER_BOOTS)),
 });
 
@@ -125,9 +125,9 @@ areaTable[RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM] = Region("Deku Tree MQ Basement G
     // Locations
 }, {
     // Exits
-    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_LEDGE, can_use(RandomizerGet::RG_CRAWL) && any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
+    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_LEDGE, can_use(RandomizerGet::RG_CRAWL) && any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
     ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_SOUTHWEST_ROOM, true),
-    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_BACK_ROOM, any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
+    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_BACK_ROOM, any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
 });
 
 areaTable[RR_DEKU_TREE_MQ_BASEMENT_LEDGE] = Region("Deku Tree MQ Basement Ledge", SCENE_DEKU_TREE, {
@@ -160,8 +160,8 @@ areaTable[RR_DEKU_TREE_MQ_BASEMENT_SOUTHWEST_ROOM] = Region("Deku Tree MQ Baseme
     // Locations
 }, {
     // Exits
-    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM, any_age([]{return can_kill(RandomizerEnemy::RE_MAD_SCRUB, EnemyDistance::ED_CLOSE, true, 1, false, false) && can_kill(RandomizerEnemy::RE_KEESE, EnemyDistance::ED_CLOSE, true, 1, false, false);})),
-    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_BACK, any_age([]{return can_kill(RandomizerEnemy::RE_MAD_SCRUB, EnemyDistance::ED_CLOSE, true, 1, false, false) && can_kill(RandomizerEnemy::RE_KEESE, EnemyDistance::ED_CLOSE, true, 1, false, false);})),
+    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM, any_age([=]{return can_kill(RandomizerEnemy::RE_MAD_SCRUB, EnemyDistance::ED_CLOSE, true, 1, false, false) && can_kill(RandomizerEnemy::RE_KEESE, EnemyDistance::ED_CLOSE, true, 1, false, false);})),
+    ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_BACK, any_age([=]{return can_kill(RandomizerEnemy::RE_MAD_SCRUB, EnemyDistance::ED_CLOSE, true, 1, false, false) && can_kill(RandomizerEnemy::RE_KEESE, EnemyDistance::ED_CLOSE, true, 1, false, false);})),
 });
 
 areaTable[RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_BACK] = Region("Deku Tree MQ Basement Water Room Back", SCENE_DEKU_TREE, {
@@ -194,7 +194,7 @@ areaTable[RR_DEKU_TREE_MQ_COMPASS_ROOM] = Region("Deku Tree MQ Compass Room", SC
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_MQ_EYE_TARGET_ROOM, true),
-    ENTRANCE(RR_DEKU_TREE_MQ_PAST_BOULDER_VINES, (has(RandomizerGet::RG_CLIMB) || can_use(RandomizerGet::RG_HOOKSHOT) || is_adult() && can_use(RandomizerGet::RG_SONG_OF_TIME)) && any_age([]{return can_use(RandomizerGet::RG_BOMBCHU_5) || can_use(RandomizerGet::RG_BOMB_BAG) && (can_use(RandomizerGet::RG_SONG_OF_TIME) || is_adult() || can_use(RandomizerGet::RG_HOVER_BOOTS)) || can_use(RandomizerGet::RG_MEGATON_HAMMER) && (is_adult() && can_use(RandomizerGet::RG_SONG_OF_TIME) || trick(RandomizerTrick::RT_DEKU_MQ_COMPASS_GS) && has(RandomizerGet::RG_CLIMB));})),
+    ENTRANCE(RR_DEKU_TREE_MQ_PAST_BOULDER_VINES, (has(RandomizerGet::RG_CLIMB) || can_use(RandomizerGet::RG_HOOKSHOT) || is_adult() && can_use(RandomizerGet::RG_SONG_OF_TIME)) && any_age([=]{return can_use(RandomizerGet::RG_BOMBCHU_5) || can_use(RandomizerGet::RG_BOMB_BAG) && (can_use(RandomizerGet::RG_SONG_OF_TIME) || is_adult() || can_use(RandomizerGet::RG_HOVER_BOOTS)) || can_use(RandomizerGet::RG_MEGATON_HAMMER) && (is_adult() && can_use(RandomizerGet::RG_SONG_OF_TIME) || trick(RandomizerTrick::RT_DEKU_MQ_COMPASS_GS) && has(RandomizerGet::RG_CLIMB));})),
 });
 
 areaTable[RR_DEKU_TREE_MQ_EYE_TARGET_ROOM] = Region("Deku Tree MQ Eye Target Room", SCENE_DEKU_TREE, {
@@ -203,7 +203,7 @@ areaTable[RR_DEKU_TREE_MQ_EYE_TARGET_ROOM] = Region("Deku Tree MQ Eye Target Roo
     // Locations
 }, {
     // Exits
-    ENTRANCE(RR_DEKU_TREE_MQ_COMPASS_ROOM, any_age([]{return can_hit_eye_targets();})),
+    ENTRANCE(RR_DEKU_TREE_MQ_COMPASS_ROOM, any_age([=]{return can_hit_eye_targets();})),
     ENTRANCE(RR_DEKU_TREE_MQ_2F, true),
 });
 
@@ -214,7 +214,7 @@ areaTable[RR_DEKU_TREE_MQ_OUTSIDE_BOSS_ROOM] = Region("Deku Tree MQ Outside Boss
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_MQ_BASEMENT_LEDGE, has(RandomizerGet::RG_CLIMB) && (has(RandomizerGet::RG_BRONZE_SCALE) || can_use(RandomizerGet::RG_HOOKSHOT))),
-    ENTRANCE(RR_DEKU_TREE_BOSS_ENTRYWAY, any_age([]{return can_reflect_nuts();})),
+    ENTRANCE(RR_DEKU_TREE_BOSS_ENTRYWAY, any_age([=]{return can_reflect_nuts();})),
 });
 
 areaTable[RR_DEKU_TREE_MQ_PAST_BOULDER_VINES] = Region("Deku Tree MQ Past Boulder Vines", SCENE_DEKU_TREE, {
@@ -247,8 +247,8 @@ areaTable[RR_DEKU_TREE_2F_MIDDLE_ROOM] = Region("Deku Tree 2F Middle Room", SCEN
     // Locations
 }, {
     // Exits
-    ENTRANCE(RR_DEKU_TREE_LOBBY, any_age([]{return can_reflect_nuts() || can_use(RandomizerGet::RG_MEGATON_HAMMER);})),
-    ENTRANCE(RR_DEKU_TREE_SLINGSHOT_ROOM, any_age([]{return can_reflect_nuts() || can_use(RandomizerGet::RG_MEGATON_HAMMER);})),
+    ENTRANCE(RR_DEKU_TREE_LOBBY, any_age([=]{return can_reflect_nuts() || can_use(RandomizerGet::RG_MEGATON_HAMMER);})),
+    ENTRANCE(RR_DEKU_TREE_SLINGSHOT_ROOM, any_age([=]{return can_reflect_nuts() || can_use(RandomizerGet::RG_MEGATON_HAMMER);})),
 });
 
 areaTable[RR_DEKU_TREE_BASEMENT_BACK_LOBBY] = Region("Deku Tree Basement Back Lobby", SCENE_DEKU_TREE, {
@@ -260,8 +260,8 @@ areaTable[RR_DEKU_TREE_BASEMENT_BACK_LOBBY] = Region("Deku Tree Basement Back Lo
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_BASEMENT_TORCH_ROOM, true),
-    ENTRANCE(RR_DEKU_TREE_BASEMENT_BACK_ROOM, any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);}) && any_age([]{return blast_or_smash();})),
-    ENTRANCE(RR_DEKU_TREE_BASEMENT_UPPER, any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);}) && can_use(RandomizerGet::RG_CRAWL)),
+    ENTRANCE(RR_DEKU_TREE_BASEMENT_BACK_ROOM, any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);}) && any_age([=]{return blast_or_smash();})),
+    ENTRANCE(RR_DEKU_TREE_BASEMENT_UPPER, any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);}) && can_use(RandomizerGet::RG_CRAWL)),
 });
 
 areaTable[RR_DEKU_TREE_BASEMENT_BACK_ROOM] = Region("Deku Tree Basement Back Room", SCENE_DEKU_TREE, {
@@ -283,7 +283,7 @@ areaTable[RR_DEKU_TREE_BASEMENT_LOWER] = Region("Deku Tree Basement Lower", SCEN
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_LOBBY, has(RandomizerGet::RG_CLIMB) || is_adult() && can_use(RandomizerGet::RG_LONGSHOT)),
-    ENTRANCE(RR_DEKU_TREE_BASEMENT_SCRUB_ROOM, any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
+    ENTRANCE(RR_DEKU_TREE_BASEMENT_SCRUB_ROOM, any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
     ENTRANCE(RR_DEKU_TREE_BASEMENT_UPPER, is_adult() || trick(RandomizerTrick::RT_DEKU_B1_SKIP) || can_ground_jump(false) || flag(LogicVal::LOGIC_DEKU_TREE_PUSHED_BASEMENT_BLOCK)),
     ENTRANCE(RR_DEKU_TREE_OUTSIDE_BOSS_ROOM, false),
 });
@@ -295,7 +295,7 @@ areaTable[RR_DEKU_TREE_BASEMENT_SCRUB_ROOM] = Region("Deku Tree Basement Scrub R
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_BASEMENT_LOWER, true),
-    ENTRANCE(RR_DEKU_TREE_BASEMENT_WATER_ROOM_FRONT, any_age([]{return can_hit_eye_targets();})),
+    ENTRANCE(RR_DEKU_TREE_BASEMENT_WATER_ROOM_FRONT, any_age([=]{return can_hit_eye_targets();})),
 });
 
 areaTable[RR_DEKU_TREE_BASEMENT_TORCH_ROOM] = Region("Deku Tree Basement Torch Room", SCENE_DEKU_TREE, {
@@ -306,8 +306,8 @@ areaTable[RR_DEKU_TREE_BASEMENT_TORCH_ROOM] = Region("Deku Tree Basement Torch R
     // Locations
 }, {
     // Exits
-    ENTRANCE(RR_DEKU_TREE_BASEMENT_WATER_ROOM_BACK, any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
-    ENTRANCE(RR_DEKU_TREE_BASEMENT_BACK_LOBBY, any_age([]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
+    ENTRANCE(RR_DEKU_TREE_BASEMENT_WATER_ROOM_BACK, any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
+    ENTRANCE(RR_DEKU_TREE_BASEMENT_BACK_LOBBY, any_age([=]{return has_fire_source_with_torch() || can_use(RandomizerGet::RG_FAIRY_BOW);})),
 });
 
 areaTable[RR_DEKU_TREE_BASEMENT_UPPER] = Region("Deku Tree Basement Upper", SCENE_DEKU_TREE, {
@@ -402,7 +402,7 @@ areaTable[RR_DEKU_TREE_OUTSIDE_BOSS_ROOM] = Region("Deku Tree Outside Boss Room"
 }, {
     // Exits
     ENTRANCE(RR_DEKU_TREE_BASEMENT_UPPER, has(RandomizerGet::RG_CLIMB) && (has(RandomizerGet::RG_BRONZE_SCALE) || can_use(RandomizerGet::RG_HOOKSHOT))),
-    ENTRANCE(RR_DEKU_TREE_BOSS_ENTRYWAY, any_age([]{return can_reflect_nuts();})),
+    ENTRANCE(RR_DEKU_TREE_BOSS_ENTRYWAY, any_age([=]{return can_reflect_nuts();})),
 });
 
 areaTable[RR_DEKU_TREE_SLINGSHOT_ROOM] = Region("Deku Tree Slingshot Room", SCENE_DEKU_TREE, {
