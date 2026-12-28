@@ -43,7 +43,7 @@ public:
 	virtual void Transpile(rls::OutputWriter& out) const = 0;
 
 	std::string GenerateExpression(const rls::ast::ExprPtr& expr) const;
-	std::string GenerateExpression(const rls::ast::Expr::Variant& node) const;
+	std::string GenerateExpression(const rls::ast::Expr* expr) const;
 	void SetCurrentLocation(std::optional<std::string> location) const;
 
 	// True if the expression lowers to a runtime Rule object (see ValueClass::Rule).

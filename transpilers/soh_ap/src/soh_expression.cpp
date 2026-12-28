@@ -224,7 +224,7 @@ std::optional<std::string> SohApTranspiler::renderHostCall(const rls::ast::CallE
 	// Uniform `<helper>(bundle, <arg>)` rewrites (has/flag/trick).
 	for (const auto& rewrite : kHostCallRewrites) {
 		if (node.callee.text == rewrite.rlsCallee) {
-			return std::string(rewrite.pyHelper) + "(bundle, " + GenerateExpression(argAt(0)->node) + ")";
+			return std::string(rewrite.pyHelper) + "(bundle, " + GenerateExpression(argAt(0)) + ")";
 		}
 	}
 
@@ -235,7 +235,7 @@ std::optional<std::string> SohApTranspiler::renderHostCall(const rls::ast::CallE
 			id && id->name.text == "RC_UNKNOWN_CHECK" && currentLocationName.has_value()) {
 			return "can_afford_slot(Locations." + currentLocationName.value() + ")";
 		}
-		return "can_afford_slot(" + GenerateExpression(argAt(0)->node) + ")";
+		return "can_afford_slot(" + GenerateExpression(argAt(0)) + ")";
 	}
 
 	if (node.callee.text == "small_keys") {
@@ -246,7 +246,7 @@ std::optional<std::string> SohApTranspiler::renderHostCall(const rls::ast::CallE
 			for (const auto& mapping : kSmallKeyScenes) {
 				if (sceneId->name.text == mapping.scene) {
 					return "small_keys(" + ruleContextParam() + ", Items." +
-						std::string(mapping.keyItem) + ", " + GenerateExpression(argAt(1)->node) + ")";
+						std::string(mapping.keyItem) + ", " + GenerateExpression(argAt(1)) + ")";
 				}
 			}
 		}
