@@ -668,7 +668,7 @@ std::optional<std::string> ApTranspiler::tryDistributeTernaryArg(const rls::ast:
 		if (userDefine && ResolveCallParamType(node, i) == rls::ast::Type::Bool &&
 			!std::holds_alternative<rls::ast::BoolLiteral>(resolved[i]->node) &&
 			ClassifyExpression(resolved[i]) == ValueClass::Rule) {
-			return renderConditionalRule(GenerateExpression(resolved[i]->node),
+			return renderConditionalRule(GenerateExpression(resolved[i]),
 				renderDefaultCall(node, i, &kTrueLiteral), renderDefaultCall(node, i, &kFalseLiteral));
 		}
 		auto* tern = std::get_if<rls::ast::TernaryExpr>(&resolved[i]->node);
@@ -686,7 +686,7 @@ std::optional<std::string> ApTranspiler::tryDistributeTernaryArg(const rls::ast:
 		if (ExpressionIsRule(tern->thenBranch) || ExpressionIsRule(tern->elseBranch)) {
 			continue;
 		}
-		const std::string cond = GenerateExpression(tern->condition->node);
+		const std::string cond = GenerateExpression(tern->condition);
 		const std::string thenCall = renderCall(node, i, tern->thenBranch.get());
 		const std::string elseCall = renderCall(node, i, tern->elseBranch.get());
 		return renderConditionalRule(cond, thenCall, elseCall);
@@ -723,13 +723,13 @@ std::string ApTranspiler::GenerateCallArgument(
 
 	// An argument already of Condition type is a callable value; pass it through unchanged.
 	if (paramIsCondition && argIsCondition) {
-		return GenerateExpression(argExpr->node);
+		return GenerateExpression(argExpr);
 	}
 
 	// A non-Condition expression bound to a Condition parameter is wrapped in a thunk so the
 	// RuleBuilder evaluates it lazily: `(lambda <ctx>: <expr>)`.
 	if (paramIsCondition) {
-		return "(lambda " + ruleContextParam() + ": " + GenerateExpression(argExpr->node) + ")";
+		return "(lambda " + ruleContextParam() + ": " + GenerateExpression(argExpr) + ")";
 	}
 
 	// Function parameters use Python's True/False, not the True_()/False_() rule literals.
@@ -737,7 +737,7 @@ std::string ApTranspiler::GenerateCallArgument(
 		return lit->value ? "True" : "False";
 	}
 
-	return GenerateExpression(argExpr->node);
+	return GenerateExpression(argExpr);
 }
 
 std::string ApTranspiler::GenerateExpression(const rls::ast::InvokeExpr& node) const {
@@ -812,14 +812,14 @@ std::string ApTranspiler::GenerateExpression(const rls::ast::MatchExpr& node) co
 	return "rls_match_value(" + defaultValue + ", " + arms.str() + ")";
 }
 
-std::string ApTranspiler::GenerateExpression(const rls::ast::Expr::Variant& node) const {
+std::string ApTranspiler::GenerateExpression(const rls::ast::Expr* expr) const {
 	return std::visit([&](const auto& node) {
 		return ApTranspiler::GenerateExpression(node);
-	}, node);
+	}, expr->node);
 }
 
 std::string ApTranspiler::GenerateExpression(const rls::ast::ExprPtr& expr) const {
-	return GenerateExpression(expr->node);
+	return GenerateExpression(expr.get());
 }
 
 } // namespace rls::transpilers::ap
